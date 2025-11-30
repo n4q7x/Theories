@@ -29,7 +29,32 @@ in order to construct the output from it.
 
 '''
 With regards to FOL, if our terms are just variables, the algorithm is:
+
 '''
+
+def generate(terms, rules, depth):
+    change = False
+    for rule in rules:
+        arity = rule["arity"]
+        condition = rule["condition"]
+        construction = rule["construction"]
+
+        for tup in product(terms, repeat=arity):
+            if condition(tup):
+                new_term = construction(tup)
+                if new_term not in terms and depth(new_term) <= depth:
+                    change = True
+                    terms.add(new_term)
+
+    if change:
+        return generate(terms, rules, depth)
+    else:
+        return terms
+
+
+
+
+
 
 def fixed_point(terms, rules, depth):
   for rule in rules:
